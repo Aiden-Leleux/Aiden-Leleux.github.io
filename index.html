@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiden Leleux – Engineering Portfolio</title>
+<meta name="description" content="Project portfolio of Aiden Leleux, electrical engineering student at the University of Louisiana at Lafayette, concentrating in Power & Systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f5f4;
+    --ink: #17202a;
+    --line: #3b4855;
+    --steel: #66727e;
+    --rule: #cfd6d9;
+    --live: #b3261e;
+    --panel: #ffffff;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --text: "Source Serif 4", Georgia, serif;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--text); font-size: 1.0625rem; line-height: 1.65;
+  }
+  a { color: inherit; text-decoration-color: var(--live); text-underline-offset: 3px; }
+  a:hover { color: var(--live); }
+  :focus-visible { outline: 3px solid var(--live); outline-offset: 3px; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Header ---------- */
+  header.top { padding-top: 72px; padding-bottom: 28px; }
+  .name {
+    font-family: var(--display); font-weight: 800; font-stretch: 125%;
+    font-size: clamp(2.6rem, 7vw, 5rem); line-height: 0.95; letter-spacing: -0.02em; margin: 0;
+  }
+  .role {
+    font-family: var(--display); font-stretch: 110%; font-weight: 500;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem); color: var(--line); margin: 14px 0 0;
+  }
+  .contact {
+    display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 0; padding: 0; list-style: none;
+    font-family: var(--display); font-size: 0.98rem;
+  }
+  .intro { max-width: var(--measure); margin: 30px 0 0; font-size: 1.12rem; }
+
+  /* ---------- One-line diagram navigation ---------- */
+  .oneline { margin: 56px 0 24px; }
+  .oneline h2 {
+    font-family: var(--display); font-weight: 600; font-stretch: 110%; font-size: 1rem;
+    color: var(--steel); margin: 0 0 14px;
+  }
+  .bus { position: relative; }
+  .bus::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+    background: var(--line); transform-origin: left center;
+  }
+  .feeders {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 18px;
+  }
+  .feeder { position: relative; padding-top: 6px; }
+  .feeder a { display: block; text-decoration: none; padding-bottom: 6px; }
+  .drop { position: relative; height: 92px; margin-left: 22px; }
+  .drop::before {          /* conductor */
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--line);
+  }
+  .drop::after {           /* breaker */
+    content: ""; position: absolute; left: -9px; top: 30px; width: 21px; height: 21px;
+    background: var(--paper); border: 3px solid var(--line);
+  }
+  .feeder a:hover .drop::after, .feeder a:focus-visible .drop::after { background: var(--live); border-color: var(--live); }
+  .feeder a:hover .drop::before, .feeder a:focus-visible .drop::before { background: var(--live); }
+  .load {
+    border-top: 3px solid var(--line); padding-top: 10px; margin-right: 6px;
+  }
+  .feeder a:hover .load, .feeder a:focus-visible .load { border-color: var(--live); }
+  .load strong {
+    display: block; font-family: var(--display); font-stretch: 105%; font-weight: 700;
+    font-size: 1.05rem; line-height: 1.2;
+  }
+  .load span { display: block; color: var(--steel); font-size: 0.92rem; margin-top: 4px; line-height: 1.4; }
+
+  /* energize once on load */
+  @media (prefers-reduced-motion: no-preference) {
+    .bus::before { animation: energize 900ms cubic-bezier(.6,0,.2,1) both; }
+    .drop::before { animation: drop 500ms ease-out both; transform-origin: top; }
+    .feeder:nth-child(1) .drop::before { animation-delay: 700ms; }
+    .feeder:nth-child(2) .drop::before { animation-delay: 820ms; }
+    .feeder:nth-child(3) .drop::before { animation-delay: 940ms; }
+    .feeder:nth-child(4) .drop::before { animation-delay: 1060ms; }
+    .feeder:nth-child(5) .drop::before { animation-delay: 1180ms; }
+    @keyframes energize { from { transform: scaleX(0); background: var(--live); } 70% { background: var(--live); } to { transform: scaleX(1); } }
+    @keyframes drop { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  }
+
+  /* ---------- Projects ---------- */
+  main { padding-bottom: 40px; }
+  .project {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 0 56px;
+    border-top: 6px solid var(--line); padding: 40px 0 56px; margin-top: 40px;
+  }
+  .project-meta { font-family: var(--display); font-size: 0.95rem; color: var(--line); }
+  .project-meta dl { margin: 0; }
+  .project-meta dt { color: var(--steel); font-size: 0.85rem; }
+  .project-meta dl > div + div { margin-top: 14px; }
+  .project-meta dd { margin: 2px 0 0; font-weight: 600; }
+  .project h2 {
+    font-family: var(--display); font-weight: 800; font-stretch: 115%;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 18px;
+  }
+  .project h3 {
+    font-family: var(--display); font-weight: 700; font-stretch: 105%; font-size: 1.2rem;
+    margin: 34px 0 8px;
+  }
+  .body > * { max-width: var(--measure); }
+  .body p { margin: 0 0 14px; }
+  .body ul { padding-left: 1.2em; margin: 0 0 14px; }
+  .body li { margin-bottom: 6px; }
+  .body li::marker { color: var(--live); }
+  .lede { font-size: 1.15rem; }
+
+  figure { margin: 26px 0; }
+  figure.wide { max-width: 100%; }
+  figure img { background: var(--panel); border: 1px solid var(--rule); }
+  figcaption { font-size: 0.9rem; color: var(--steel); margin-top: 8px; font-style: italic; }
+  .pair { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; max-width: 100%; }
+  .pair figure { margin: 0; }
+
+  table { border-collapse: collapse; width: 100%; font-family: var(--display); font-size: 0.97rem; margin: 6px 0 22px; background: var(--panel); }
+  caption { text-align: left; font-family: var(--display); font-weight: 600; color: var(--line); padding-bottom: 8px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  thead th { border-bottom: 3px solid var(--line); font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: 3px solid var(--line); border-bottom: 0; }
+
+  .skills { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--display); font-size: 0.97rem; color: var(--line); }
+  .skills b { color: var(--ink); }
+
+  footer .foot { border-top: 6px solid var(--line); padding-top: 28px; padding-bottom: 56px; font-family: var(--display); color: var(--steel); font-size: 0.95rem; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .project { grid-template-columns: 1fr; }
+    .project-meta { margin-bottom: 20px; }
+    .project-meta dl { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+    .project-meta dl > div { min-width: 140px; }
+    .project-meta dl > div + div { margin-top: 0; }
+  }
+  @media (max-width: 760px) {
+    header.top { padding-top: 48px; }
+    .bus::before { left: 0; right: auto; top: 0; bottom: 0; width: 6px; height: auto; transform-origin: top center; }
+    .feeders { grid-template-columns: 1fr; gap: 0; padding-left: 6px; }
+    .feeder { padding: 0; }
+    .feeder a { display: grid; grid-template-columns: 70px 1fr; align-items: center; padding: 10px 0; }
+    .drop { height: 3px; margin: 0; }
+    .drop::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 3px; }
+    .drop::after { left: 24px; top: -9px; }
+    .load { border-top: 0; border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 0; }
+    .feeder a:hover .load, .feeder a:focus-visible .load { border-color: var(--live); }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes energize { from { transform: scaleY(0); background: var(--live); } 70% { background: var(--live); } to { transform: scaleY(1); } }
+      .drop::before { transform-origin: left; }
+      @keyframes drop { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    }
+    .pair { grid-template-columns: 1fr; }
+    .project { padding-top: 30px; }
+  }
+  @media print {
+    .oneline { display: none; }
+    body { background: #fff; }
+    .project { break-before: page; border-top-width: 3px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <h1 class="name">Aiden Leleux</h1>
+  <p class="role">Electrical engineering student, Power &amp; Systems, University of Louisiana at Lafayette</p>
+  <ul class="contact">
+    <li><a href="tel:+13373529507">(337) 352-9507</a></li>
+    <li><a href="mailto:aidencleleux@icloud.com">aidencleleux@icloud.com</a></li>
+    <li><a href="https://www.linkedin.com/in/A-Leleux">linkedin.com/in/A-Leleux</a></li>
+    <li><a href="https://github.com/Aiden-Leleux">github.com/Aiden-Leleux</a></li>
+  </ul>
+  <p class="intro">B.S. in Electrical Engineering expected December 2027. These projects cover power distribution and protection, embedded control, and communications infrastructure, from coursework and independent work.</p>
+
+  <nav class="oneline" aria-label="Projects">
+    <h2>Projects</h2>
+    <div class="bus">
+      <ul class="feeders">
+        <li class="feeder"><a href="#ev-charging"><div class="drop" aria-hidden="true"></div><div class="load"><strong>EV Charging Station Power Distribution</strong><span>Load calculation and short-circuit study, 2026</span></div></a></li>
+        <li class="feeder"><a href="#forklift"><div class="drop" aria-hidden="true"></div><div class="load"><strong>Automated Forklift</strong><span>ESP32 motor control and sensing, 2026</span></div></a></li>
+        <li class="feeder"><a href="#traffic-light"><div class="drop" aria-hidden="true"></div><div class="load"><strong>Smart Traffic Light System</strong><span>MATLAB/Simulink and AVR control, 2025</span></div></a></li>
+        <li class="feeder"><a href="#fiber-optics"><div class="drop" aria-hidden="true"></div><div class="load"><strong>Fiber Optics Connection Design</strong><span>Route, cost and schedule, 2025</span></div></a></li>
+        <li class="feeder"><a href="#ecu"><div class="drop" aria-hidden="true"></div><div class="load"><strong>Automotive ECU Calibration</strong><span>Diagnostics and flashing, 2025–26</span></div></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- EV charging -->
+  <article class="project" id="ev-charging">
+    <aside class="project-meta">
+      <dl>
+        <div><dt>Course</dt><dd>EECE 447 – Power Innovators Challenge</dd></div>
+        <div><dt>Team</dt><dd>5 students</dd></div>
+        <div><dt>Date</dt><dd>September–December 2026</dd></div>
+        <div><dt>My part</dt><dd>Project description, grid capacity, short-circuit analysis, legal review</dd></div>
+      </dl>
+    </aside>
+    <div class="body">
+      <h2>EV Charging Station Power Distribution</h2>
+      <p class="lede">Louisiana’s EV fleet is growing faster than its grid and charger network. Registered EVs reached about 22,600 in 2025, up 42% from 2024, while more than half of the state’s 259 public charging stations sit in New Orleans, Baton Rouge, and Lafayette. Our team built a method for choosing where new stations should go and sized an example charging hub around the limits of the local grid.</p>
+
+      <h3>Approach</h3>
+      <ul>
+        <li>Scored candidate sites by parish on population density, projected growth, driving distance, and local grid capacity</li>
+        <li>Checked the top-rated sites with a load calculation and a short-circuit study</li>
+        <li>Proposed two designs: a solar-plus-battery mini station with an MPPT controller that puts little to no load on the grid, and a hub with 4 × 150 kW DC fast chargers and 6 × 7.7 kW Level 2 chargers</li>
+      </ul>
+
+      <h3>Load calculation and power sharing</h3>
+      <p>Each 150 kW DC fast charger draws about 161 kVA (150 kW ÷ (0.95 × 0.98)), or about 194 A at 480 V, on a 250 A breaker. An energy management system caps total DC output at 450 kW: one to three cars each get the full 150 kW, and with four cars each gets 112.5 kW, or the lowest battery charges first. Because batteries taper their charging above 60–80%, the cap is rarely reached.</p>
+      <table>
+        <caption>Service sizing with and without the 450 kW cap</caption>
+        <thead><tr><th>Case</th><th class="num">Load × 1.25</th><th class="num">Service</th></tr></thead>
+        <tbody>
+          <tr><td>Full nameplate</td><td class="num">855 kVA</td><td class="num">1,200 A</td></tr>
+          <tr><td>With 450 kW cap</td><td class="num">654 kVA</td><td class="num">800 A</td></tr>
+          <tr class="total"><td>Reduction</td><td class="num">−24%</td><td class="num">−400 A</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Short-circuit analysis</h3>
+      <p>For a 1,000 kVA transformer at 5.75% impedance and an assumed 250 MVA utility source, the 1,203 A full-load current gives 20.9 kA on an infinite bus, or 19.6 kA once utility impedance is included. Under NEC 110.9, every device must be rated at or above the available fault current where it’s installed.</p>
+      <table>
+        <caption>Available fault current and minimum equipment rating</caption>
+        <thead><tr><th>Location</th><th class="num">Fault current</th><th class="num">Minimum rating</th></tr></thead>
+        <tbody>
+          <tr><td>Main switchboard</td><td class="num">19.6 kA</td><td class="num">22 kA</td></tr>
+          <tr><td>Charger, 100 ft</td><td class="num">13.4 kA</td><td class="num">14 kA</td></tr>
+          <tr><td>Charger, 150 ft</td><td class="num">11.5 kA</td><td class="num">14 kA</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>The power cap shrinks the service but not the fault current, so equipment is still rated for the full fault</li>
+        <li>A larger transformer roughly doubles the fault current; the chargers themselves add only about 1–1.5× their rated current</li>
+        <li>The study should be re-run after every upgrade</li>
+      </ul>
+
+      <h3>Grid capacity and regulation</h3>
+      <ul>
+        <li>MISO has adequate reserve margin for 2026 but is rated high risk from 2028 as about 35 GW of generation retires</li>
+        <li>Charging every Louisiana EV on Level 2 at once would draw about 154 MW, so the real limit is local feeder and transformer capacity rather than generation</li>
+        <li>Transformer lead times have grown to 30–50 weeks and prices are up about 80% in five years, which makes a smaller service a real advantage</li>
+        <li>The Louisiana Public Service Commission regulates Entergy, Cleco, SWEPCO, and the co-ops, so rates and interconnection depend on the serving utility</li>
+      </ul>
+
+      <h3>Recommendations</h3>
+      <ul>
+        <li>Site chargers on feeders with 600 kW–1 MW of spare capacity, near substations and 13.8 kV feeders</li>
+        <li>Choose lit, staffed travel centers on high ground outside flood zones</li>
+        <li>Start along I-10, I-12, I-20, I-49, I-55 and hurricane evacuation routes, then expand to metro and rural areas</li>
+      </ul>
+      <p class="skills"><b>Skills:</b> load calculation, short-circuit analysis, NEC 110.9 equipment rating, grid capacity assessment, PESTLE analysis, technical presentation</p>
+    </div>
+  </article>
+
+  <!-- Forklift -->
+  <article class="project" id="forklift">
+    <aside class="project-meta">
+      <dl>
+        <div><dt>Course</dt><dd>Microprocessor Lab</dd></div>
+        <div><dt>Team</dt><dd>Aiden Leleux, Gabriel Paddock, Rafael Pineda</dd></div>
+        <div><dt>Date</dt><dd>September–December 2026</dd></div>
+        <div><dt>Budget</dt><dd>$150</dd></div>
+      </dl>
+    </aside>
+    <div class="body">
+      <h2>Automated Forklift</h2>
+      <p class="lede">We converted an RC toy forklift into an automated forklift controlled from a phone. The drive, steering, and lift motors were rewired to an ESP32, and an ultrasonic sensor on the forks lets it raise a pallet on its own once it detects one.</p>
+      <div class="pair">
+        <figure>
+          <img src="assets/forklift-build.jpg" alt="Toy forklift with breadboard, ESP32 and wiring mounted on top, facing two cardboard pallets" width="1400" height="1050" loading="lazy">
+          <figcaption>Final build with the ultrasonic sensor on the fork carriage and custom cardboard pallets</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/forklift-wiring.jpg" alt="Top view of the breadboard with the ESP32 and two motor driver boards wired to the forklift" width="1050" height="1400" loading="lazy">
+          <figcaption>ESP32 and two TB6612FNG motor drivers on the breadboard</figcaption>
+        </figure>
+      </div>
+
+      <h3>Hardware</h3>
+      <ul>
+        <li><b>Controller:</b> ESP32 taking commands over Bluetooth from the Dabble phone app</li>
+        <li><b>Motor drivers:</b> two TB6612FNG boards running the drive, steering, and lift motors</li>
+        <li><b>Sensing:</b> ultrasonic sensor that detects a pallet on the forks</li>
+        <li><b>Power:</b> ESP32 on a 5 V power bank and motors on the forklift’s 3.7 V battery, which keeps motor current off the logic supply</li>
+      </ul>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Automatic lift: when the sensor detects a pallet, the forks raise it without operator input</li>
+        <li>Gear protection: a timer interrupt stops the forks before their limit so the gears don’t strip</li>
+        <li>Manual override: Select stops the automatic forks and Start re-enables them</li>
+        <li>Safe steering: a 750 ms interrupt cuts drive and steering if a command drops, so a steering error lasts only a moment</li>
+      </ul>
+
+      <h3>Design changes</h3>
+      <ul>
+        <li>Switched the controller from Digital Mode to Joystick Mode so the forklift could drive and steer at the same time</li>
+        <li>Removed automatic lift after drop-off because the ultrasonic readings were inconsistent; automatic lift on pickup stayed</li>
+        <li>Dropped the Raspberry Pi and camera after the software wouldn’t run on our laptops</li>
+      </ul>
+
+      <h3>Lessons learned and next steps</h3>
+      <ul>
+        <li>Varying pallet sizes threw off the lift timing, so we designed our own pallets for consistent detection; a real forklift would need a smaller, more reliable sensor</li>
+        <li>Next: add the Raspberry Pi and camera to scan pallet QR codes and update a warehouse inventory automatically</li>
+      </ul>
+      <p class="skills"><b>Skills:</b> ESP32 programming, interrupts and timers, motor driver wiring, Bluetooth control, sensor integration, power domain separation</p>
+    </div>
+  </article>
+
+  <!-- Traffic light -->
+  <article class="project" id="traffic-light">
+    <aside class="project-meta">
+      <dl>
+        <div><dt>Type</dt><dd>MATLAB/Simulink simulation and AVR controller</dd></div>
+        <div><dt>Simulation team</dt><dd>Aiden Leleux, Gabriel Paddock, Rafael Pineda</dd></div>
+        <div><dt>Date</dt><dd>November–December 2025</dd></div>
+      </dl>
+    </aside>
+    <div class="body">
+      <h2>Smart Traffic Light System</h2>
+      <p class="lede">Most traffic signals run on fixed timers that only fit traffic at certain times of day. This project designed a sensor-based system that sets green time from detected traffic, first as a MATLAB/Simulink simulation compared against a standard timer system, then as an AVR-based controller.</p>
+
+      <h3>Simulation</h3>
+      <p>We modeled a 4-way intersection with left-turn lanes, running green phases in the order NS left, NS through, EW left, EW through. Flow-rate sensors sit on the through/right lanes, and the left-turn lanes have both flow-rate and vehicle-presence sensors.</p>
+      <figure class="wide">
+        <img src="assets/traffic-layout.jpg" alt="Diagram of a four-way intersection with sensor positions marked on each approach" width="1258" height="684" loading="lazy">
+        <figcaption>Intersection layout: flow-rate sensors (1) on through/right lanes; flow-rate and presence sensors (2) on left-turn lanes</figcaption>
+      </figure>
+      <table>
+        <caption>Signal timing, smart vs. standard</caption>
+        <thead><tr><th>Setting</th><th>Smart system</th><th>Standard system</th></tr></thead>
+        <tbody>
+          <tr><td>Left-turn green</td><td>7 s min, 16 s max</td><td>10 s min</td></tr>
+          <tr><td>Through/right green</td><td>15 s min, 45 s max</td><td>30 s min</td></tr>
+          <tr><td>Signal-change threshold</td><td>7 s per vehicle</td><td>–</td></tr>
+          <tr><td>Empty left-turn lane</td><td>Phase skipped</td><td>Phase runs</td></tr>
+          <tr><td>Yellow</td><td>4 s</td><td>4 s</td></tr>
+        </tbody>
+      </table>
+      <p>Both systems ran for one hour of simulated time under heavy, medium, and light traffic, with symmetric and asymmetric arrival rates, and were compared on per-lane and overall average delay.</p>
+      <table>
+        <caption>Change in overall average delay with the smart system</caption>
+        <thead><tr><th>Traffic scenario</th><th class="num">Change in delay</th></tr></thead>
+        <tbody>
+          <tr><td>Heavy, symmetric</td><td class="num">8.6% less</td></tr>
+          <tr><td>Heavy, asymmetric</td><td class="num">9.4% less</td></tr>
+          <tr><td>Medium, symmetric</td><td class="num">13.2% less</td></tr>
+          <tr><td>Medium, asymmetric</td><td class="num">15.4% less</td></tr>
+          <tr><td>Light</td><td class="num">6.0% more</td></tr>
+        </tbody>
+      </table>
+      <figure class="wide">
+        <img src="assets/traffic-delay.png" alt="Bar chart of average delay per lane under medium asymmetric traffic; the smart system is lower than the standard system in every lane" width="1180" height="594" loading="lazy">
+        <figcaption>Average delay per lane, medium asymmetric traffic (standard in gray, smart in blue)</figcaption>
+      </figure>
+      <p>The smart system cut delay in heavy and medium traffic, while fixed timers did better in light traffic, which points to keeping timers as a backup mode alongside the sensors.</p>
+
+      <h3>AVR controller</h3>
+      <ul>
+        <li>Designed an AVR-based T-intersection controller that adjusts signals based on approaching vehicles and vehicle density</li>
+        <li>Built real-time input handling that responds to multiple sensor signals without timing conflicts</li>
+        <li>Wrote control logic that changes signal timing using vehicle and pedestrian activity levels</li>
+        <li>Configured 0.1 s timing cycles with ambient light sensing for day/night brightness control and energy-efficient LEDs</li>
+        <li>Set up a 4-bit switch input and a 2-bit mode selector for testing, manual control, and validation, supporting both automatic operation and manual override</li>
+      </ul>
+      <p class="skills"><b>Skills:</b> MATLAB/Simulink modeling, traffic simulation and data plotting, AVR microcontrollers, real-time control logic, sensor input handling</p>
+    </div>
+  </article>
+
+  <!-- Fiber optics -->
+  <article class="project" id="fiber-optics">
+    <aside class="project-meta">
+      <dl>
+        <div><dt>Course</dt><dd>EECE 233 – Louisiana-Connection</dd></div>
+        <div><dt>Team</dt><dd>Individual project</dd></div>
+        <div><dt>Date</dt><dd>March–April 2025</dd></div>
+        <div><dt>Estimate</dt><dd>$3.7M, about 2 years</dd></div>
+      </dl>
+    </aside>
+    <div class="body">
+      <h2>Fiber Optics Connection Design</h2>
+      <p class="lede">A fiber optic network carrying a company’s connection from Lafayette to Franklin, covering the route, equipment, cost estimate, construction schedule, and testing plan, delivered as a technical report with a customer invoice.</p>
+
+      <h3>Network design</h3>
+      <ul>
+        <li>Ran the cable underground, starting near the Amtrak station in Lafayette and routed through Broussard, so weather and traffic wouldn’t affect it; one water crossing needed a pipe for the cable</li>
+        <li>Used 48-fiber cable for most of the run, with 24-fiber cable at each end to confirm sending and receiving across the network</li>
+        <li>Placed patch panels every 10 miles for maintenance and cable management</li>
+        <li>Used splices along the route, accepting some dB loss for easier installation and simpler cable replacement later</li>
+        <li>Terminated each end with terminal panels and 12 bi-directional transmitter-receivers</li>
+      </ul>
+      <div class="pair">
+        <figure>
+          <img src="assets/fiber-route.jpg" alt="Map of the fiber route running southeast from Lafayette toward Franklin with panel locations marked" width="635" height="527" loading="lazy">
+          <figcaption>Route: terminal panels (black diamonds), crosspatch panels (red circles), transmitter-receivers (black triangles)</figcaption>
+        </figure>
+        <table>
+          <caption>Cost breakdown</caption>
+          <thead><tr><th>Item</th><th class="num">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>48-fiber cable</td><td class="num">$554,540</td></tr>
+            <tr><td>Conduit</td><td class="num">$273,836</td></tr>
+            <tr><td>Transmitter-receivers</td><td class="num">$240,000</td></tr>
+            <tr><td>Equipment rental</td><td class="num">$150,000</td></tr>
+            <tr><td>Labor (20,000 h at $100/h)</td><td class="num">$2,000,000</td></tr>
+            <tr><td>Safety factor (15%)</td><td class="num">$482,756</td></tr>
+            <tr class="total"><td>Total</td><td class="num">$3,701,132</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Schedule</h3>
+      <p>About two years, from an environmental impact survey and customer pitch through design, materials, trenching, cable and equipment installation, OTDR testing, and customer sign-off.</p>
+      <figure class="wide">
+        <a href="assets/fiber-gantt.png" title="Open full-size chart"><img src="assets/fiber-gantt.png" alt="Gantt chart of ten project tasks spanning 2025 to 2026" width="1299" height="414" loading="lazy"></a>
+        <figcaption>Project Gantt chart (tap or click to open full size)</figcaption>
+      </figure>
+
+      <h3>Testing plan</h3>
+      <ul>
+        <li>OTDR test after installation, repeated annually as an aging test</li>
+        <li>Meter test to confirm measured loss per kilometer matches the calculated loss</li>
+        <li>Regular patch panel inspections and cleaning</li>
+      </ul>
+      <p class="skills"><b>Skills:</b> fiber network design, route planning, loss budgeting, cost estimating, Gantt scheduling, test planning, technical writing</p>
+    </div>
+  </article>
+
+  <!-- ECU -->
+  <article class="project" id="ecu">
+    <aside class="project-meta">
+      <dl>
+        <div><dt>Type</dt><dd>Independent project</dd></div>
+        <div><dt>Date</dt><dd>December 2025–January 2026</dd></div>
+        <div><dt>Result</dt><dd>+25 HP, +15 lb-ft</dd></div>
+      </dl>
+    </aside>
+    <div class="body">
+      <h2>Automotive ECU Calibration</h2>
+      <p class="lede">Uploaded a custom calibration to a vehicle’s engine control unit through the data port using Hilton Flash software, troubleshooting software and hardware issues along the way.</p>
+      <ul>
+        <li>Diagnosed a fault where corrupted files caused continuous misreads, and restored the system through targeted file management</li>
+        <li>Managed system voltage to keep power delivery stable during the flash</li>
+        <li>Found and corrected an incorrect port selection during setup by verifying the hardware before connecting</li>
+        <li>Gained about 25 HP and 15 lb-ft of torque, with better engine response and drivability</li>
+      </ul>
+      <p class="skills"><b>Skills:</b> vehicle diagnostics, ECU flashing, troubleshooting, power stability during programming</p>
+    </div>
+  </article>
+
+</main>
+
+<footer class="wrap">
+  <div class="foot">Aiden Leleux, Louisiana. Contact: <a href="mailto:aidencleleux@icloud.com">aidencleleux@icloud.com</a></div>
+</footer>
+
+</body>
+</html>
